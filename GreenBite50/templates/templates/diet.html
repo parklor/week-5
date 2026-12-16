@@ -1,0 +1,103 @@
+{% extends 'base.html' %}
+{% block title %}飲食紀錄｜GreenBite{% endblock %}
+
+{% block content %}
+<section class="page-banner">
+  <div class="container">
+    <span class="eyebrow">MY NUTRITION JOURNAL</span>
+    <h1>🥗 飲食紀錄</h1>
+    <p>記錄今天選擇的餐點，查看熱量與蛋白質資訊。</p>
+  </div>
+</section>
+
+<section class="container page-wrap diet-wrap">
+  <div class="row g-4 mb-4">
+    <div class="col-md-6">
+      <div class="nutrition-summary-card">
+        <div class="nutrition-icon">🔥</div>
+        <div>
+          <small>當日累計熱量</small>
+          <strong id="totalCalories">-- kcal</strong>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-6">
+      <div class="nutrition-summary-card protein-summary">
+        <div class="nutrition-icon">💪</div>
+        <div>
+          <small>當日累計蛋白質</small>
+          <strong id="totalProtein">-- g</strong>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="row g-4">
+    <div class="col-lg-5">
+      <div class="filter-panel diet-form-card">
+        <h2 class="section-title">新增餐點</h2>
+        <p class="muted small">營養數值取自店家菜單資料，實際內容可能有所差異。</p>
+
+        <form id="dietForm">
+          <label class="form-label" for="dietDate">紀錄日期</label>
+          <input class="form-control mb-3" id="dietDate" type="date" required>
+
+          <label class="form-label" for="mealType">餐別</label>
+          <select class="form-select mb-3" id="mealType">
+            <option>早餐</option>
+            <option selected>午餐</option>
+            <option>晚餐</option>
+            <option>點心</option>
+          </select>
+
+          <label class="form-label" for="restaurantSelect">選擇餐點 / 店家</label>
+          <select class="form-select mb-3" id="restaurantSelect" required>
+            <option value="">載入餐點中...</option>
+          </select>
+
+          <div id="nutritionPreview" class="nutrition-preview mb-3">
+            選擇餐點後，這裡會顯示每份營養資訊。
+          </div>
+
+          <label class="form-label" for="servings">份數</label>
+          <input class="form-control mb-3" id="servings" type="number" min="0.5" max="10" step="0.5" value="1" required>
+
+          <button class="btn btn-green w-100" id="addDietBtn" type="submit">＋ 儲存飲食紀錄</button>
+        </form>
+      </div>
+    </div>
+
+    <div class="col-lg-7">
+      <div class="chart-card diet-record-card">
+        <div class="d-flex justify-content-between align-items-center flex-wrap gap-2">
+          <h2 class="section-title mb-0">當日紀錄</h2>
+          <span class="muted small" id="entryCount">0 筆</span>
+        </div>
+        <div id="dietEntries" class="diet-entry-list mt-3">
+          <div class="text-center muted py-4">載入中...</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="diet-note mt-4">
+    🌿 本功能用於飲食資訊紀錄與參考，不是醫療診斷或個人化營養建議。
+  </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const dateInput = document.getElementById('dietDate');
+    if (dateInput && !dateInput.value) {
+      const now = new Date();
+      const yyyy = now.getFullYear();
+      const mm = String(now.getMonth() + 1).padStart(2, '0');
+      const dd = String(now.getDate()).padStart(2, '0');
+      dateInput.value = `${yyyy}-${mm}-${dd}`;
+    }
+  });
+</script>
+<script src="{{ url_for('static', filename='js/diet.js') }}"></script>
+{% endblock %}

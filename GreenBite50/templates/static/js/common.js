@@ -1,0 +1,2 @@
+function showToast(message){$('#toastText').text(message);const el=document.getElementById('appToast');if(el)bootstrap.Toast.getOrCreateInstance(el,{delay:3000}).show();}
+async function api(url,options={}){const csrf=document.querySelector('meta[name=csrf-token]')?.content||'';const response=await fetch(url,{...options,headers:{'Content-Type':'application/json','X-CSRF-Token':csrf,...(options.headers||{})}});let data={};try{data=await response.json()}catch(e){}if(!response.ok)throw new Error(data.message||'系統發生錯誤');return data;}
